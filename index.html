@@ -24,10 +24,10 @@ button,a{font:inherit;color:inherit}
 .b:hover,.b:focus-visible{border-color:var(--amber);outline:none}
 .b.hot{background:var(--amber);color:#04121c;border-color:var(--amber);font-weight:500}
 #hint{transition:opacity .3s;position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:4;pointer-events:none;text-align:center;padding:0 16px}
-#p{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:6;padding:calc(64px + env(safe-area-inset-top,0px)) 26px 30px;overflow:auto;transform:translateX(102%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+#p{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:6;padding:calc(124px + env(safe-area-inset-top,0px)) 26px 30px;overflow:auto;transform:translateX(102%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
 #p.on{transform:none}
-#x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px}
-@media(max-width:700px){#p{top:auto;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line);transform:translateY(102%);padding-top:60px}#p.on{transform:none}}
+#x{position:absolute;top:calc(72px + env(safe-area-inset-top,0px));left:26px;right:auto}
+@media(max-width:700px){#p{top:auto;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line);transform:translateY(102%);padding-top:64px}#p.on{transform:none}#x{top:14px;right:16px;left:auto}}
 h1,h2,h3{font-family:var(--serif);font-weight:400}
 h2{font-size:30px;line-height:1.1;margin:6px 0 12px}
 h3{font-size:20px;margin:22px 0 8px;color:var(--amber)}
@@ -81,7 +81,7 @@ ul.hl{margin:0 0 14px;padding-left:18px}ul.hl li{line-height:1.55;color:#d9ccb9;
 <div class="bar"><div class="logo">Vaishnavi Singh</div>
 <div class="btns"><button class="b" id="snd">Sound off</button><button class="b" id="qb">Quick view</button><a class="b" href="assets/videos/portfolio-walkthrough.mp4" target="_blank" rel="noopener">Walkthrough</a><a class="b hot" href="https://vaish1409.github.io/portfolio/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></div></div>
 <div id="hint">Click a CD player or an instrument to open it. Drag to look around in any direction.</div>
-<aside id="p" role="dialog" aria-label="Details"><button class="b" id="x">Close</button><div id="pc"></div></aside>
+<aside id="p" role="dialog" aria-label="Details"><button class="b hot" id="x">← Back to room</button><div id="pc"></div></aside>
 <main id="qv"><div id="qc"></div></main>
 <div id="g"><div id="gn">Need a hand? Ask my guide where to click.</div><button class="b" id="gb">✦ Ask my guide</button>
 <div id="gp" role="dialog" aria-label="Portfolio guide"><div class="gh"><span>Guide</span><div><button class="b" id="gt">Take the tour</button><button class="b" id="gc" aria-label="Close guide">✕</button></div></div><div id="gm" aria-live="polite"></div><form id="gf"><input id="gi" placeholder="Ask about a project…" maxlength="200" autocomplete="off"><button class="b hot" type="submit">Send</button></form></div></div>
@@ -266,14 +266,14 @@ if(id[0]==="r"){b=[-3.4,2.8,-2.8+ +id[1]*1.1];z=2.2}else if(id==="skills"){b=[2.
 lt.set(...b);zt=z;drag=0;elT=.5918}
 const _o=open,_c=close;const hint=document.getElementById("hint");open=function(id){_o(id);setPose(id);hint.style.opacity=0};close=function(){_c();setPose("home");hint.style.opacity=1};
 document.getElementById("x").onclick=()=>close();
-document.getElementById("go").onclick=()=>{document.getElementById("intro").style.display="none";started=true;azT=0;zt=1.18};
+document.getElementById("go").onclick=()=>{if(muted){try{sb.click()}catch(e){}}document.getElementById("intro").style.display="none";started=true;azT=0;zt=1.18};
 /* interaction */
 let hov=null,moved=0,px=0,down=false;
 const pick=e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(hit,false)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.id)o=o.parent;return o};
 cv.addEventListener("pointerdown",e=>{down=true;moved=0;px=e.clientX;py=e.clientY});
 addEventListener("pointerup",()=>down=false);
 cv.addEventListener("pointermove",e=>{if(down){const d=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(d)+Math.abs(dy);drag=Math.max(-.95,Math.min(.95,drag-d*.006));elT=Math.max(.12,Math.min(1.45,elT+dy*.006))}hov=pick(e);cv.style.cursor=hov?"pointer":"grab"});
-cv.addEventListener("click",e=>{if(moved>5)return;const o=pick(e);if(!o)return;if(o.userData.id==="drum"){bump=1;thump()}open(o.userData.id)});
+cv.addEventListener("click",e=>{if(moved>5)return;const o=pick(e);if(!o){if(cur&&!tour)close();return}if(o.userData.id==="drum"){bump=1;thump()}open(o.userData.id)});
 /* loop */
 const clk=new THREE.Clock();
 function loop(){requestAnimationFrame(loop);if(!renderer)return;const t=clk.getElapsedTime(),beat=play?Math.abs(Math.sin(t*5.2)):0;
